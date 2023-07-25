@@ -39,10 +39,10 @@ If you don't have an APS account click here to sign up for Amazon Payment Servic
 |Configuration Type| Configuration Description|
 |------------------|--------------------------|
 |Enabled|Yes : To enable this payment gateway extension. No : To disable this payment gateway extension 
-|Merchant Identifier|The ID of the Merchant.Example: CycHZxVj
-|Access Code|Access code. Example: zx0IPmPy5jp1vAz8Kpg7
-|Request SHA Phrase| SHA Request Phrase
-|Response SHA Phrase| SHA Response Phrase
+|Merchant Identifier|The ID of the Merchant.You can obtain the value of this field from the APS account.
+|Access Code|Access code. Example: zx0IPmPy5jp1vAz8Kpg7. You can obtain the value of this field from the APS account.
+|Request SHA Phrase| SHA Request Phrase. You can obtain the value of this field from the APS account.
+|Response SHA Phrase| SHA Response Phrase. You can obtain the value of this field from the APS account.
 |Sandbox Mode|You can change the behavior of the extension to decide whether it will work in Sandbox mode (Used on stage server for testing and dummy payment capture) or in Live mode (Used on Live server for real payment capture) 
 |Command |AUTHORIZATION If the command is set as “AUTHORIZATION” then the order amount will not be deducted from the user card/bank at the time of placing the order. Merchants need to manually capture it from the APS Back Office or from the Order detail page in the Opencart admin panel. - PURCHASE:If the command is set as “PURCHASE” then the order amount will be deducted from the user card/bank at the time of placing the order. 
 |SHA Type| This is the algorithm that extension and APS will use to verify the request and response. Keep it the same APS account. 
@@ -66,7 +66,7 @@ If you don't have an APS account click here to sign up for Amazon Payment Servic
 # Apple Pay
 |Configuration Type| Configuration Description|
 |------------------|--------------------------|
-|Certificate|Upload Apple Pay Certificates By clicking on this link you can upload the payment processing certificates that you received from Apple while setting up Apple pay. There are two types of file one is certificate file and one is certificate key file. 
+|Certificate|Upload Apple Pay Certificates By clicking on this link you can upload the merchant identity certificates that you received from Apple while setting up Apple pay. There are two types of file one is certificate file and one is certificate key file. (**.crt pem** and **.key.pem**)
 |Enabled |- Yes : To enable this payment option - No : To disable this payment option  
 |SHA Type|This is the algorithm that extension and APS will use to verify the request and response. Keep it the same APS account. 
 | Apple Pay Button Types| The type of Apple pay button can be chosen here. 
@@ -75,8 +75,8 @@ If you don't have an APS account click here to sign up for Amazon Payment Servic
 |Response SHA Phrase| You can obtain the value of the field from the APS account. 
 |Domain Name| Domain name on which Opencart system is running. 
 |Supported Networks| The list of Cards Brands can be chosen to be available in Apple Pay. 
-|Production Key| The key used for generating the certificate in your Apple Pay account. 
-|Sort Order |On the checkout page orders of all payment options that come under this extension can be managed from here. ![ref2]
+|Production Key| The same key used while exporting the Apple Pay certificate to .p12 format. 
+|Sort Order |On the checkout page orders of all payment options that come under this extension can be managed from here.
 
 
 
@@ -92,7 +92,7 @@ If you don't have an APS account click here to sign up for Amazon Payment Servic
 |Enabled |- Yes : To enable this payment option - No : To disable this payment option 
 |Sort Order |On the checkout page orders of all payment options that come under this extension can be managed from here. 
 
-# Visa Checkout** 
+# Visa Checkout
 |Configuration Type| Configuration Description|
 |------------------|--------------------------|
 |Enabled |- Yes : To enable this payment option - No : To disable this payment option 
@@ -133,6 +133,11 @@ Have any questions? Just get in touch -- email the team at integration-ps@amazon
 |CRON Check Order Payment Status| Set this cron to check the payment status of pending orders from APS. 
 |CRON Check Status Duration |This duration will decide that when above cron (point b) will run then which pending orders will be picked to check payment status. For Eg : if 30 mins is set then orders which are placed 30 mins before will be picked. 
 
+# Subscriptions
+Opencart supports subscription products and the order of those products. Opencart doesn’t support recurring payments so recurring payments are supported by APS Opencart extension. 
+To set up recurring payments please set up a daily cron. To find the cron path check point no 4.10.a. 
+
+
 # Capture, Void & Refund
 ## Capture
 
@@ -144,7 +149,7 @@ Full and partial captures are supported.
 1) Enter the order total amount 
 1) Click on Capture button 
 - How to capture partial amount from Order Detail page:  
-1) Go to the order detail page ![ref2]
+1) Go to the order detail page 
 2) Go to Amazon Payment Services tab under Order History section  
 2) Enter the amount you want to capture 
 2) Click on Capture button 
@@ -163,7 +168,4 @@ For refunds, Opencart doesn’t support refunds so our extension is providing it
 1. Click on Refund button 
 - In case of Refund events triggered from the APS Backoffice, results will be reflected to the Opencart admin panel using webhooks (Check Host to Host URL option in configuration settings). 
 - For the orders that are placed with the Authorization command, Refund will be active after the amounts are captured. Amounts more than captures can’t be refunded 
-# Subscriptions
-Opencart supports subscription products and the order of those products. Opencart doesn’t support recurring payments so recurring payments are supported by APS Opencart extension. 
-To set up recurring payments please set up a daily cron. To find the cron path check point no 4.10.a. 
 
